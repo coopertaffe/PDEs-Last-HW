@@ -40,7 +40,25 @@ e = u_ex_i-u_FEM;
 Error = sqrt(e'*M*e);
 
 %solve the heat equation (BE)
-u0 = exp(-2*(1-V(:,3))); %initial temperature distribution
+%Fun initial conditions
+% %hot spot at north pole
+% u0 = exp(-2*(1-V(:,3)));
+
+% % two hot spots
+% u0 = exp(-5*((V(:,1)-0.6).^2 + (V(:,3)-0.6).^2)) + exp(-15*((V(:,1)+0.6).^2 + (V(:,3)+0.6).^2));
+
+% %hot band around equator
+% u0 = exp(-25*V(:,3).^2);
+
+% %alternating hot and cold regions
+% u0 = (sin(4*atan2(V(:,2),V(:,1))).*sin(4*acos(V(:,3))) + 1)/2;
+
+% %multiple hot and cold bands
+% u0 = 0.5 + 0.5*cos(6*acos(V(:,3)));
+
+%half and half
+u0 = (1+tanh(5*V(:,1)))/2;
+
 u = u0;
 
 %time stepping
@@ -66,6 +84,7 @@ for n = 0:Nt
         axis equal
         axis off
         clim([0 1])
+        colormap("parula")
         colorbar
 
         title(['t = ',num2str(n*dt)]);
