@@ -1,0 +1,75 @@
+\documentclass[12pt]{article}
+\usepackage[left=0.9in,right=0.9in,top=0.8in,bottom=1.05in]{geometry}
+\newcommand{\ligne}[1]{\rule[0.5ex]{\textwidth}{#1}\\}
+\usepackage[]{graphicx}
+\usepackage{wrapfig}
+\usepackage{physics}
+\usepackage{float}
+
+
+\begin{document}
+\begin{flushright}
+    Cooper Taffe
+\end{flushright}
+\begin{center}
+\textbf{Numerical PDEs Last Homework}\\
+\end{center}
+\textbf{Problem 1:}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{LastHW/ErrorConvergence.jpg}
+    \caption{Error follows second order convergence.}
+    \label{fig 1}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.495\textwidth]{LastHW/numericalsoln.jpg}
+    \hfill
+    \includegraphics[width=0.495\textwidth]{LastHW/exactsoln.jpg}
+    \caption{Plots of the numerical and exact solutions on a sphere with N=1 as the icosphere argument. It appears the numerical solution is very similar.}
+    \label{fig 1.5}
+\end{figure}
+\newpage
+\textbf{Charlies Rule: Solve the Heat Equation}\\
+I solved the heat equation using backward euler and then I tested different types of initial conditions.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{LastHW/HeatDiffusion.jpg}
+    \caption{Initial Condition: One hot spot at the north pole.}
+    \label{fig 2}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{LastHW/twohotspots.jpg}
+    \caption{Initial Condition: Two hot spots of differing sizes on opposite sides.}
+    \label{fig 3}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{LastHW/hotband.jpg}
+    \caption{Initial Condition: A hot band around the equator.}
+    \label{fig 4}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{LastHW/Stripes.jpg}
+    \caption{Initial Condition: Stripes of horizontal hot and cold bands.}
+    \label{fig 4.5}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{LastHW/halfnhalf.jpg}
+    \caption{Initial Condition: Half hot - half cold.}
+    \label{fig 5}
+\end{figure}
+Note the change in time steps, this initial condition takes longer to diffuse. I also noticed the distinct color lines in t=0.2 and thought about your opinions on bad color maps. I decided to try the half and half with the parula color map as well. (I think you said this ones good)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{LastHW/halfnhalfparula.jpg}
+    \caption{Initial Condition: Half hot - half cold.(colormap:parula) these colors seem to transition better than the heat colormap.}
+    \label{fig 6}
+\end{figure}
+
+\end{document}
